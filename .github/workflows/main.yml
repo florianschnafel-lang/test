@@ -20,6 +20,9 @@ jobs:
       - name: Unpack project
         run: unzip -q bactromod-github.zip -d project
 
+      - name: Fix old HUD line
+        run: sed -i 's/ || mc.options.hideGui//' project/src/main/java/de/daniel/bactromod/hud/HudRenderer.java
+
       - name: Build
         working-directory: project
         run: |
